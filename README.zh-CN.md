@@ -17,6 +17,7 @@
 - [`Path2D`](#path2d)
 - [`OffscreenCanvas`](#offscreencanvas)
 - [`Image`](#image)
+- [`useClickable`](#useclickable)
 - [`drawImage()` 支持的 source](#drawimage-支持的-source)
 - [`toDataURL()`](#todataurl)
 - [兼容性说明](#兼容性说明)
@@ -32,6 +33,7 @@
 - `Path2D`
 - `OffscreenCanvas`
 - `Image`
+- `useClickable`
 - 文本绘制与测量
 - 变换、状态栈
 - 渐变、图案、阴影、混合模式
@@ -248,7 +250,8 @@ import {
   Path2D,
   defineCanvas,
   defineCanvasContext,
-  useCanvasRef
+  useCanvasRef,
+  useClickable
 } from '@duxapp/react-native-canvas'
 ```
 
@@ -259,7 +262,39 @@ import {
 - `Path2D`：路径对象
 - `OffscreenCanvas`：离屏画布
 - `Image`：用于 `drawImage()` 的图片对象
+- `useClickable`：独立的 hook，用于在 React Native 上模拟网页端触摸事件
 - `defineCanvas` / `defineCanvasContext`：为了兼容保留下来的 identity helper
+
+## `useClickable`
+
+`useClickable` 是从原始 RN 实现中抽出来的独立 hook，它的作用是在 React Native 上模拟网页端触摸事件，让一些库可以更少改动地运行。它没有接入 `Canvas` 内部。
+
+```jsx
+import { Canvas, useCanvasRef, useClickable } from '@duxapp/react-native-canvas'
+
+export default function Demo() {
+  const ref = useCanvasRef()
+  const clickable = useClickable({
+    onClick: e => {
+      console.log('click', e.detail.x, e.detail.y)
+    },
+    onLongPress: e => {
+      console.log('longpress', e)
+    }
+  })
+
+  return <Canvas ref={ref} {...clickable} style={{ flex: 1, minHeight: 240 }} />
+}
+```
+
+支持这些回调：
+
+- `onClick`
+- `onLongPress`
+- `onTouchStart`
+- `onTouchMove`
+- `onTouchEnd`
+- `onTouchCancel`
 
 ## API 概览
 

@@ -1,6 +1,6 @@
 {
   "name": "@duxapp/react-native-canvas",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pure JavaScript canvas-like API for React Native powered by react-native-skia",
   "main": "src/index.js",
   "react-native": "src/index.js",
@@ -43,8 +43,13 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@shopify/react-native-skia": ">=2.5.0",
+    "@shopify/react-native-skia": ">=2.4.0",
     "react": ">=18.0.0",
     "react-native": ">=0.72.0"
+  },
+  "devDependencies": {
+    "@shopify/react-native-skia": "^2.5.1",
+    "react": "^19.2.0",
+    "react-native": "^0.83.0"
   }
 }

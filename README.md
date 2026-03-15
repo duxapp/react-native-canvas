@@ -23,6 +23,7 @@
 - [`Path2D`](#path2d)
 - [`OffscreenCanvas`](#offscreencanvas)
 - [`Image`](#image)
+- [`useClickable`](#useclickable)
 - [`drawImage()` Sources](#drawimage-sources)
 - [`toDataURL()`](#todataurl)
 - [Compatibility Notes](#compatibility-notes)
@@ -38,6 +39,7 @@
 - `Path2D`
 - `OffscreenCanvas`
 - `Image`
+- `useClickable`
 - text drawing and measuring
 - transforms and save/restore state
 - gradients, patterns, shadows, composite operations
@@ -254,7 +256,8 @@ import {
   Path2D,
   defineCanvas,
   defineCanvasContext,
-  useCanvasRef
+  useCanvasRef,
+  useClickable
 } from '@duxapp/react-native-canvas'
 ```
 
@@ -265,7 +268,39 @@ import {
 - `Path2D`: path helper compatible with this canvas implementation
 - `OffscreenCanvas`: offscreen drawing surface
 - `Image`: image source object for `drawImage()`
+- `useClickable`: standalone hook that simulates web-style touch events on React Native
 - `defineCanvas` / `defineCanvasContext`: identity helpers kept for compatibility
+
+## `useClickable`
+
+`useClickable` is a standalone hook extracted from the original RN implementation. Its purpose is to simulate web-style touch events on React Native so some libraries can run with fewer adaptations. It is exported for reuse with other components and is not wired into `Canvas` internally.
+
+```jsx
+import { Canvas, useCanvasRef, useClickable } from '@duxapp/react-native-canvas'
+
+export default function Demo() {
+  const ref = useCanvasRef()
+  const clickable = useClickable({
+    onClick: e => {
+      console.log('click', e.detail.x, e.detail.y)
+    },
+    onLongPress: e => {
+      console.log('longpress', e)
+    }
+  })
+
+  return <Canvas ref={ref} {...clickable} style={{ flex: 1, minHeight: 240 }} />
+}
+```
+
+Supported callbacks:
+
+- `onClick`
+- `onLongPress`
+- `onTouchStart`
+- `onTouchMove`
+- `onTouchEnd`
+- `onTouchCancel`
 
 ## API Overview
 

@@ -1,4 +1,5 @@
-import { ForwardRefExoticComponent, MutableRefObject, RefAttributes } from 'react'
+import { ForwardRefExoticComponent, RefAttributes, RefObject } from 'react'
+import { GestureResponderHandlers } from 'react-native'
 import { StyleProp, ViewStyle } from 'react-native'
 
 type GlobalCompositeOperation =
@@ -223,7 +224,70 @@ export interface CanvasRef {
     }
   }>
 }
-export const useCanvasRef: () => MutableRefObject<CanvasRef | null>
+
+export interface ClickEvent {
+  type: 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel' | 'click' | 'longpress'
+  timeStamp: number
+  nativeEvent: any
+  pageX: number
+  pageY: number
+  clientX: number
+  clientY: number
+  target: {
+    id: any
+    dataset: Record<string, any>
+  }
+  currentTarget: {
+    id: any
+    dataset: Record<string, any>
+  }
+  detail: {
+    x: number
+    y: number
+  }
+  touches: Array<{
+    identifier: number
+    pageX: number
+    pageY: number
+    clientX: number
+    clientY: number
+    x: number
+    y: number
+  }>
+  targetTouches: Array<{
+    identifier: number
+    pageX: number
+    pageY: number
+    clientX: number
+    clientY: number
+    x: number
+    y: number
+  }>
+  changedTouches: Array<{
+    identifier: number
+    pageX: number
+    pageY: number
+    clientX: number
+    clientY: number
+    x: number
+    y: number
+  }>
+  preventDefault(): void
+  stopPropagation(): void
+}
+
+export interface UseClickableOptions {
+  onClick?: (event: ClickEvent) => void
+  onLongPress?: (event: ClickEvent) => void
+  onTouchStart?: (event: ClickEvent) => void
+  onTouchMove?: (event: ClickEvent) => void
+  onTouchEnd?: (event: ClickEvent) => void
+  onTouchCancel?: (event: ClickEvent) => void
+  [key: string]: any
+}
+
+export const useCanvasRef: () => RefObject<CanvasRef | null>
+export const useClickable: <T extends UseClickableOptions>(options: T) => Omit<T, 'onClick' | 'onLongPress' | 'onTouchStart' | 'onTouchMove' | 'onTouchCancel' | 'onTouchEnd'> & GestureResponderHandlers
 export const defineCanvas: (canvas?: CanvasElement) => CanvasElement
 
 export const defineCanvasContext: (ctx?: CanvasContext) => CanvasContext
