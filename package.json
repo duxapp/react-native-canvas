@@ -1,0 +1,50 @@
+{
+  "name": "@duxapp/react-native-canvas",
+  "version": "0.1.0",
+  "description": "Pure JavaScript canvas-like API for React Native powered by react-native-skia",
+  "main": "src/index.js",
+  "react-native": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "react-native": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "react-native",
+    "canvas",
+    "skia",
+    "2d"
+  ],
+  "homepage": "https://github.com/duxapp/react-native-canvas#readme",
+  "bugs": {
+    "url": "https://github.com/duxapp/react-native-canvas/issues",
+    "email": "908634674@qq.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duxapp/react-native-canvas.git"
+  },
+  "author": {
+    "name": "duxapp",
+    "email": "908634674@qq.com",
+    "url": "https://duxapp.com"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@shopify/react-native-skia": ">=2.5.0",
+    "react": ">=18.0.0",
+    "react-native": ">=0.72.0"
+  }
+}
